@@ -1,0 +1,12 @@
+# ---------------------------------------------------------------------------
+# The CORE chatbot (preprocessing + TF-IDF engine + CLI) uses only the Python
+# standard library — there is nothing to install to run `python cli.py`.
+#
+# The packages below are OPTIONAL extras:
+# ---------------------------------------------------------------------------
+
+# Web chat interface (app.py):
+flask>=3.0
+
+# Test runner (optional — tests also run via `python tests/test_chatbot.py`):
+pytest>=8.0

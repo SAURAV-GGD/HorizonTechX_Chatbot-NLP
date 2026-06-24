@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "name": "TechNova Support FAQ Bot",
+    "description": "Sample FAQ knowledge base for an e-commerce / SaaS style company. Replace this with your own FAQs.",
+    "version": "1.0"
+  },
+  "faqs": [
+    {
+      "id": "order_track",
+      "category": "Orders",
+      "question": "How can I track my order?",
+      "variations": [
+        "where is my order",
+        "track my package",
+        "order status",
+        "how do I check delivery status"
+      ],
+      "answer": "You can track your order by logging into your account and visiting the 'My Orders' page. Each order shows a live tracking link once it has shipped. You will also receive tracking updates by email."
+    },
+    {
+      "id": "order_cancel",
+      "category": "Orders",
+      "question": "How do I cancel my order?",
+      "variations": [
+        "cancel an order",
+        "I want to cancel my purchase",
+        "stop my order"
+      ],
+      "answer": "Orders can be cancelled within 1 hour of placing them from the 'My Orders' page by clicking 'Cancel Order'. After that window the order may already be in fulfillment, so please contact support for help."
+    },
+    {
+      "id": "shipping_time",
+      "category": "Shipping",
+      "question": "How long does shipping take?",
+      "variations": [
+        "delivery time",
+        "when will my order arrive",
+        "how many days for delivery",
+        "shipping duration"
+      ],
+      "answer": "Standard shipping takes 3-5 business days. Express shipping takes 1-2 business days. Delivery times may be longer for remote areas or during peak seasons."
+    },
+    {
+      "id": "shipping_cost",
+      "category": "Shipping",
+      "question": "How much does shipping cost?",
+      "variations": [
+        "shipping charges",
+        "is delivery free",
+        "do you offer free shipping",
+        "delivery fee"
+      ],
+      "answer": "Shipping is free on all orders above $50. For orders below $50, standard shipping is a flat $4.99 and express shipping is $9.99."
+    },
+    {
+      "id": "returns",
+      "category": "Returns",
+      "question": "What is your return policy?",
+      "variations": [
+        "how do I return an item",
+        "can I get a refund",
+        "return a product",
+        "money back"
+      ],
+      "answer": "We accept returns within 30 days of delivery for unused items in their original packaging. Start a return from the 'My Orders' page; refunds are processed within 5-7 business days after we receive the item."
+    },
+    {
+      "id": "refund_time",
+      "category": "Returns",
+      "question": "How long do refunds take?",
+      "variations": [
+        "when will I get my refund",
+        "refund processing time",
+        "how many days for a refund"
+      ],
+      "answer": "Once we receive and inspect your returned item, refunds are issued to your original payment method within 5-7 business days. Your bank may take an additional few days to reflect the credit."
+    },
+    {
+      "id": "payment_methods",
+      "category": "Payments",
+      "question": "What payment methods do you accept?",
+      "variations": [
+        "how can I pay",
+        "do you accept credit cards",
+        "payment options",
+        "can I pay with paypal"
+      ],
+      "answer": "We accept Visa, MasterCard, American Express, debit cards, PayPal, Apple Pay, and Google Pay. All payments are securely processed and encrypted."
+    },
+    {
+      "id": "reset_password",
+      "category": "Account",
+      "question": "How do I reset my password?",
+      "variations": [
+        "I forgot my password",
+        "change my password",
+        "cant log in",
+        "recover my account"
+      ],
+      "answer": "Click 'Forgot Password' on the login page and enter your registered email. We'll send you a secure link to set a new password. The link expires in 30 minutes for your security."
+    },
+    {
+      "id": "create_account",
+      "category": "Account",
+      "question": "How do I create an account?",
+      "variations": [
+        "sign up",
+        "register a new account",
+        "how to join"
+      ],
+      "answer": "Click 'Sign Up' in the top-right corner, enter your name, email, and a password, then verify your email address. Your account will be ready to use immediately after verification."
+    },
+    {
+      "id": "contact_support",
+      "category": "Support",
+      "question": "How can I contact customer support?",
+      "variations": [
+        "talk to a human",
+        "customer service number",
+        "help me reach support",
+        "email support"
+      ],
+      "answer": "You can reach our support team 24/7 via live chat on our website, by emailing support@technova.example, or by calling +1-800-555-0199 between 9am and 9pm EST."
+    },
+    {
+      "id": "business_hours",
+      "category": "Support",
+      "question": "What are your business hours?",
+      "variations": [
+        "when are you open",
+        "support hours",
+        "what time can I call"
+      ],
+      "answer": "Our online store is open 24/7. Phone support is available 9am-9pm EST, and live chat is available around the clock, every day of the week."
+    },
+    {
+      "id": "warranty",
+      "category": "Products",
+      "question": "Do your products come with a warranty?",
+      "variations": [
+        "is there a guarantee",
+        "warranty period",
+        "what if my product breaks"
+      ],
+      "answer": "Most electronics come with a 1-year manufacturer warranty covering defects. The warranty period is listed on each product page. Keep your order confirmation as proof of purchase for any claims."
+    }
+  ]
+}
