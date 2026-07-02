@@ -1,3 +1,6 @@
+<p align="center">
+  <img src="demmm.gif" width="700">
+</p>
 <div align="center">
 
 # 🤖 AI Chatbot for FAQs
