@@ -9,7 +9,9 @@ Public API:
 
 from .chatbot import FAQChatbot
 from .engine import TfidfMatcher
-from .preprocess import preprocess, tokenize
+from .llm import make_claude_responder
+from .preprocess import apply_synonyms, preprocess, tokenize
 
-__all__ = ["FAQChatbot", "TfidfMatcher", "preprocess", "tokenize"]
-__version__ = "1.0.0"
+__all__ = ["FAQChatbot", "TfidfMatcher", "apply_synonyms",
+           "make_claude_responder", "preprocess", "tokenize"]
+__version__ = "1.1.0"

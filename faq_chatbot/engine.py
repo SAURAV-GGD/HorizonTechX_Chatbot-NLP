@@ -21,9 +21,10 @@ Core idea
 
 from __future__ import annotations
 
+import difflib
 import math
 from collections import Counter
-from typing import Callable, Dict, List, Sequence, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 
 from .preprocess import preprocess
 
@@ -35,16 +36,25 @@ Vector = Dict[str, float]
 class TfidfMatcher:
     """Index a set of documents and rank them against a query by cosine similarity."""
 
+    # Words shorter than this are never typo-corrected ("ord" is too ambiguous).
+    MIN_FUZZY_LEN = 4
+
     def __init__(self, tokenizer: Callable[[str], List[str]] = preprocess,
-                 sublinear_tf: bool = True) -> None:
+                 sublinear_tf: bool = True,
+                 fuzzy_cutoff: Optional[float] = 0.8) -> None:
         """
         Args:
             tokenizer: function turning a raw string into a list of tokens.
             sublinear_tf: if True use 1 + log(count) instead of the raw count,
                 so a word appearing 10 times isn't treated as 10x as important.
+            fuzzy_cutoff: typo tolerance. A query word not in the vocabulary is
+                mapped to the closest known word when their similarity
+                (difflib ratio, 0-1) is at least this. None turns it off.
         """
         self.tokenizer = tokenizer
         self.sublinear_tf = sublinear_tf
+        self.fuzzy_cutoff = fuzzy_cutoff
+        self._vocab: List[str] = []
         self._idf: Vector = {}
         self._doc_vectors: List[Vector] = []
         self._fitted = False
@@ -56,6 +66,7 @@ class TfidfMatcher:
         """Learn the vocabulary + IDF weights and pre-compute document vectors."""
         tokenized_docs = [self.tokenizer(doc) for doc in documents]
         self._idf = self._compute_idf(tokenized_docs)
+        self._vocab = sorted(self._idf)
         self._doc_vectors = [
             self._to_vector(tokens) for tokens in tokenized_docs
         ]
@@ -92,14 +103,33 @@ class TfidfMatcher:
         counts = Counter(tokens)
         vec: Vector = {}
         for term, count in counts.items():
-            idf = self._idf.get(term)
-            if idf is None:
-                # Term never seen during fit() -> it has no IDF weight, skip it.
-                continue
             tf = (1.0 + math.log(count)) if self.sublinear_tf else float(count)
-            vec[term] = tf * idf
+            idf = self._idf.get(term)
+            if idf is not None:
+                vec[term] = vec.get(term, 0.0) + tf * idf
+                continue
+            # Unknown term: maybe a typo of a known one ("pasword").
+            fixed, ratio = self._closest_term(term)
+            if fixed is None:
+                continue  # never seen during fit() and nothing close: skip it.
+            weight = tf * self._idf[fixed]
+            vec[fixed] = vec.get(fixed, 0.0) + weight * ratio
+            # The part of the typo that didn't match stays in the norm under a
+            # key no document has, so a corrected word scores a bit lower than
+            # the exact word (for a one-word query the score drops by `ratio`).
+            vec["\0" + term] = weight * math.sqrt(1.0 - ratio * ratio)
 
         return self._l2_normalize(vec)
+
+    def _closest_term(self, term: str) -> Tuple[Optional[str], float]:
+        """Best fuzzy match for `term` in the vocabulary, or (None, 0)."""
+        if self.fuzzy_cutoff is None or len(term) < self.MIN_FUZZY_LEN:
+            return None, 0.0
+        match = difflib.get_close_matches(term, self._vocab, n=1,
+                                          cutoff=self.fuzzy_cutoff)
+        if not match:
+            return None, 0.0
+        return match[0], difflib.SequenceMatcher(None, term, match[0]).ratio()
 
     @staticmethod
     def _l2_normalize(vec: Vector) -> Vector:

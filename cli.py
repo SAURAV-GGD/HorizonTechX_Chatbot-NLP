@@ -17,7 +17,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from faq_chatbot import FAQChatbot
+from faq_chatbot import FAQChatbot, make_claude_responder
 
 # ANSI colors – disabled automatically when output isn't a terminal.
 class _C:
@@ -91,6 +91,7 @@ def main() -> int:
     debug = args.debug
 
     name = bot.meta.get("name", "FAQ Bot")
+    bot.llm = make_claude_responder(name)  # None unless anthropic + key are set
     print(color(f"\n=== {name} ===", _C.BOLD))
     print(color(f"Loaded {bot.num_faqs} FAQs "
                 f"({bot.num_indexed_phrasings} phrasings) across "

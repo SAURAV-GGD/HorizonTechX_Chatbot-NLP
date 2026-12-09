@@ -147,7 +147,12 @@
         typing.remove();
 
         const botMsg = addMessage(data.answer || "Sorry, something went wrong.", "bot");
-        if (!data.is_fallback && data.confidence != null) {
+        if (data.source === "llm") {
+          const meta = document.createElement("div");
+          meta.className = "meta";
+          meta.textContent = "AI answer · not from the FAQ directly";
+          botMsg.appendChild(meta);
+        } else if (data.source === "faq" && data.confidence != null) {
           const meta = document.createElement("div");
           meta.className = "meta";
           meta.textContent = `match: ${(data.confidence * 100).toFixed(0)}% confident`

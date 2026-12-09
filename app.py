@@ -24,7 +24,7 @@ except ImportError as exc:  # pragma: no cover - friendly message if Flask missi
         "or use the dependency-free CLI instead: `python cli.py`."
     ) from exc
 
-from faq_chatbot import FAQChatbot
+from faq_chatbot import FAQChatbot, make_claude_responder
 
 BASE_DIR = Path(__file__).parent
 FAQS_PATH = BASE_DIR / "data" / "faqs.json"
@@ -35,6 +35,8 @@ app.config["MAX_CONTENT_LENGTH"] = 64 * 1024  # 64 KB
 MAX_MESSAGE_LEN = 2000
 
 bot = FAQChatbot(FAQS_PATH)
+# Optional: Claude answers weak matches when `anthropic` + ANTHROPIC_API_KEY are set.
+bot.llm = make_claude_responder(bot.meta.get("name", "FAQ Bot"))
 
 
 @app.route("/")
