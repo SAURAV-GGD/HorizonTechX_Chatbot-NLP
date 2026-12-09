@@ -8,5 +8,9 @@
 # Web chat interface (app.py):
 flask>=3.0
 
+# Optional AI fallback for questions the FAQ can't answer (also needs
+# ANTHROPIC_API_KEY set; without it the bot works exactly as before):
+anthropic>=2.18
+
 # Test runner (optional — tests also run via `python tests/test_chatbot.py`):
 pytest>=8.0

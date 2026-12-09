@@ -2,8 +2,34 @@
   "meta": {
     "name": "TechNova Support FAQ Bot",
     "description": "Sample FAQ knowledge base for an e-commerce / SaaS style company. Replace this with your own FAQs.",
-    "version": "1.0"
+    "version": "1.1"
   },
+  "synonyms": {
+    "shipping": ["postage", "courier", "dispatch", "delivery charge"],
+    "refund": ["money back", "cash back", "reimbursement"],
+    "order": ["purchase", "parcel", "package"],
+    "price": ["cost", "fee", "charge"],
+    "password": ["passcode", "login pin"],
+    "warranty": ["guarantee"]
+  },
+  "smalltalk": [
+    {
+      "patterns": ["hi", "hello", "hey", "hi there", "hello there", "good morning", "good afternoon", "good evening"],
+      "answer": "Hello! I'm the TechNova support bot. Ask me about orders, shipping, returns, payments or your account."
+    },
+    {
+      "patterns": ["thanks", "thank you", "thank you so much", "thanks a lot", "cheers"],
+      "answer": "You're welcome! Anything else I can help with?"
+    },
+    {
+      "patterns": ["bye", "goodbye", "see you", "see you later"],
+      "answer": "Goodbye! Have a great day."
+    },
+    {
+      "patterns": ["who are you", "what are you", "are you a bot", "are you human"],
+      "answer": "I'm an automated FAQ assistant. I match your question to our help articles, so short, specific questions work best."
+    }
+  ],
   "faqs": [
     {
       "id": "order_track",

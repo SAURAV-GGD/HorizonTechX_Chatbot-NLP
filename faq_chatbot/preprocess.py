@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
-from typing import List
+from typing import Dict, List
 
 # A small, hand-picked English stopword list. These words appear in almost
 # every sentence and add noise rather than signal for similarity matching.
@@ -52,6 +52,26 @@ def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKD", text)
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     return re.sub(r"\s+", " ", text.lower()).strip()
+
+
+def apply_synonyms(text: str, synonyms: Dict[str, List[str]]) -> str:
+    """
+    Rewrite every synonym phrase to its canonical word, so "postage" and
+    "delivery charge" both read as "shipping" before matching.
+
+    `synonyms` maps canonical -> [phrases]. Whole words only, case-insensitive;
+    longer phrases win over shorter ones. The text is normalized first.
+    """
+    text = normalize(text)
+    pairs = sorted(
+        ((normalize(p), canon) for canon, phrases in synonyms.items() for p in phrases),
+        key=lambda pair: len(pair[0]), reverse=True,
+    )
+    if not pairs:
+        return text
+    lookup = dict(pairs)
+    pattern = re.compile(r"\b(" + "|".join(re.escape(p) for p, _ in pairs) + r")\b")
+    return pattern.sub(lambda m: lookup[m.group(1)], text)
 
 
 def _stem(token: str) -> str:
